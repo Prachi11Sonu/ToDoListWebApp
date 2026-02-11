@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>task list</title>
+</head>
+<body>
+
+<h1>🌸 tasks</h1>
+
+<!-- tabs -->
+<div>
+    <a href="{% url 'task-list' %}">all</a>
+    <a href="#">pending</a>
+    <a href="#">completed</a>
+    <a href="{% url 'task-add' %}">+ new task</a>
+</div>
+
+<hr>
+
+<!-- TASK LIST -->
+{% for task in tasks %}
+    <div style="margin-bottom:15px; padding:10px; border:1px solid #ddd;">
+        
+        <strong>{{ task.title }}</strong>  
+        ({{ task.day }})
+
+        <div style="margin-top:5px;">
+            <a href="{% url 'task-update' task.id %}">✏ edit</a>
+            |
+            <a href="{% url 'task-delete' task.id %}">🗑 delete</a>
+        </div>
+
+    </div>
+{% empty %}
+    <p>No tasks yet.</p>
+{% endfor %}
+
+<hr>
+
+<!-- ADD / EDIT FORM (same file) -->
+{% if form %}
+<h2>Add / Edit Task</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+</form>
+{% endif %}
+
+</body>
+</html>
