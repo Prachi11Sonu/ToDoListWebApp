@@ -1,8 +1,7 @@
-from django.shortcuts import render,redirect
+
 from django.contrib.auth.models import User
 
 
-# Create your views here.
 # Create your views here.
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
@@ -19,7 +18,7 @@ def index(request):
 
 
 def task_list(request):
-    tasks = Task.objects.all()
+    tasks = Task.objects.all().order_by('date')
     context = {
         "tasks": tasks
     }
@@ -30,31 +29,17 @@ def task_create(request):
         form = TaskForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect("task_list")
+            return redirect("task-list")
     else:
         form = TaskForm()
 
     context = {
         "form": form
     }
-    return render(request, "task_list.html", context)
+    return render(request, "task_form.html", context)
 
 
-# def task_update(request):
-#     task = get_object_or_404(Task)
 
-#     if request.method == "POST":
-#         form = TaskForm(request.POST, instance=task)
-#         if form.is_valid():
-#             form.save()
-#             return redirect("task-list")
-#     else:
-#         form = TaskForm(instance=task)
-
-#     context = {
-#         "form": form
-#     }
-#     return render(request, "task_list.html", context)
 
 
 def task_update(request, id):
@@ -64,23 +49,13 @@ def task_update(request, id):
         form = TaskForm(request.POST, instance=task)
         if form.is_valid():
             form.save()
-            return redirect("task_list")
+            return redirect("task-list")
     else:
         form = TaskForm(instance=task)
 
     return render(request, "task_form.html", {"form": form})
 
-# def task_delete(request):
-#     task = get_object_or_404(Task)
 
-#     if request.method == "POST":
-#         task.delete()
-#         return redirect("task_list")
-
-#     context = {
-#         "task": task
-#     }
-#     return render(request, "task_list.html", context)
 
 
 def task_delete(request, id):
@@ -88,6 +63,6 @@ def task_delete(request, id):
 
     if request.method == "POST":
         task.delete()
-        return redirect("task_list")
+        return redirect("task-list")
 
-    return render(request, "task_confirm_delete.html", {"task": task})
+    #return render(request, "task_confirm_delete.html", {"task": task})

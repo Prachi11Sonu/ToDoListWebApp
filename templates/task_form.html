@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add / Edit Task</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #e8dfd3; /* beige background */
+        }
+
+        .container {
+            width: 420px;
+            margin: 70px auto;
+            background: #f7f4f1;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #5a4b45;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #4b4b4b;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            background: #ffeef3; /* baby pink */
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #b7e4c7; /* light green */
+            background: #f0fff4;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .save-btn {
+            background: #b7e4c7; /* light green */
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background: #f8c8dc; /* baby pink */
+            padding: 10px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        .save-btn:hover {
+            background: #95d5b2;
+        }
+
+        .cancel-btn:hover {
+            background: #f4a9c4;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Add / Edit Task</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="id_day">Day</label>
+            {{ form.day }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_date">Date</label>
+            {{ form.date }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_task">Task</label>
+            {{ form.task }}
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="save-btn">Save Task</button>
+            <a href="{% url 'task-list' %}" class="cancel-btn">Cancel</a>
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>
